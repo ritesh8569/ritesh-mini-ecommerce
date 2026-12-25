@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive mini e-commerce store with product filters, a shopping cart and demo checkout.">
+  <title>Cartly — Everyday essentials</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Cartly home"><span class="brand-icon">c</span> cartly<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#shop">Shop</a><a href="#about">About</a></nav>
+      <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Open shopping cart">
+        <span aria-hidden="true">🛍</span><span class="cart-trigger-label">Cart</span><span class="cart-count" id="header-cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> THE LITTLE THINGS, BETTER</p>
+        <h1>Good finds.<br><em>Better everyday.</em></h1>
+        <p class="hero-copy">Thoughtful essentials for your desk, your space, and everything in between.</p>
+        <a class="hero-link" href="#shop">Explore the collection <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-sun"></div><div class="art-object object-one">✦</div><div class="art-object object-two">◒</div>
+        <div class="art-caption">CURATED<br>FOR YOU</div>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-top">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your favourite.</h2></div>
+        <p class="product-count" id="product-count">8 products</p>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="filter active" type="button" data-category="All">All items</button>
+          <button class="filter" type="button" data-category="Desk">Desk</button>
+          <button class="filter" type="button" data-category="Lifestyle">Lifestyle</button>
+          <button class="filter" type="button" data-category="Accessories">Accessories</button>
+        </div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search products</span><input id="product-search" type="search" placeholder="Find something..." autocomplete="off"></label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="cart-section" id="cart">
+      <div class="cart-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart <span id="cart-heading-count">(0)</span></h2></div><button class="text-button" id="continue-shopping" type="button">Continue shopping ↗</button></div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items"></div>
+        <aside class="summary-card">
+          <h3>Order summary</h3>
+          <div class="summary-line"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div class="summary-line"><span>Delivery</span><strong id="delivery">₹0</strong></div>
+          <div class="delivery-hint" id="delivery-hint">Add items to see delivery details.</div>
+          <div class="summary-total"><span>Total</span><strong id="grand-total">₹0</strong></div>
+          <button class="checkout-button" id="checkout-button" type="button" disabled>Review order <span>→</span></button>
+          <p class="secure-note">Demo checkout · No payment is collected</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about-strip" id="about"><span class="about-star">✳</span><div><p class="eyebrow">A SMALL NOTE</p><h2>Useful things. Thoughtfully picked.</h2><p>Cartly is a student demo store built to make everyday shopping feel simple.</p></div></section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-icon">c</span> cartly<span class="brand-dot">.</span></a><span>Student project · Built by Ritesh</span><span>© 2026 Cartly Demo</span></footer>
+
+  <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><div><p class="eyebrow">DEMO CHECKOUT</p><h2 id="dialog-title">Your order preview</h2></div><button class="close-dialog" id="close-dialog" type="button" aria-label="Close dialog">×</button></div>
+    <p class="dialog-notice">This is a demonstration only. No payment or real order will be made.</p>
+    <div id="checkout-items" class="checkout-items"></div>
+    <div class="dialog-total"><span>Order total</span><strong id="checkout-total">₹0</strong></div>
+    <button class="checkout-button done-button" id="finish-demo" type="button">Got it <span>✓</span></button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
